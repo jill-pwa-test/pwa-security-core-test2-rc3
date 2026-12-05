@@ -1,6 +1,6 @@
 {
   "name": "pwa-security-core",
-  "version": "1.0.0-beta.1-test3-rc1",
+  "version": "1.0.0-beta.1-test3-rc2",
   "type": "module",
   "private": true,
   "scripts": {
