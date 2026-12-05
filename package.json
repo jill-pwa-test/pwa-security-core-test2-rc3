@@ -1,1 +1,10 @@
-{"name":"pwa-security-core","version":"1.0.0-beta.1","type":"module","private":true,"scripts":{"test":"node --test tests/*.test.js"}}
+{
+  "name": "pwa-security-core",
+  "version": "1.0.0-beta.1-test3-rc1",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "test:model": "node tests/model-runner.mjs all"
+  }
+}

@@ -1,5 +1,5 @@
 import {SecurityCore} from '../src/core.js';
-const core=new SecurityCore('security-core-prototype-demo-rc3'),$=id=>document.getElementById(id),p='demo-only-password-2026';
+const core=new SecurityCore('security-core-prototype-demo-test3-rc1'),$=id=>document.getElementById(id),p='demo-only-password-2026';
 const showUsage=v=>{$('usage').textContent=v.warning?'金鑰使用量已達提醒門檻，請安排金鑰輪替。':''};core.onKeyUsageWarning=showUsage;
 let diagnosticSequence=0;async function refresh(){const seq=++diagnosticSequence;try{const env=await core.inspectEnvironment();if(seq===diagnosticSequence){env.state=core.getSecurityState();$('env').textContent=JSON.stringify(env);if(env.state==='UNLOCKED'&&!document.hidden){const u=await core.getKeyUsage();if(seq===diagnosticSequence&&core.getSecurityState()==='UNLOCKED')showUsage(u)}else $('usage').textContent='' }}catch{if(seq===diagnosticSequence)$('env').textContent='診斷讀取失敗'}}
 core.onPrivacy=hidden=>{$('private').hidden=hidden;if(hidden)$('usage').textContent='';$('status').textContent=hidden?'已遮蔽':core.getSecurityState();void refresh()};
